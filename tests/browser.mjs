@@ -8,7 +8,7 @@ export async function mount(context) {
     const url = new URL(route.request().url());
     if (url.origin !== new URL(baseURL).origin) return route.abort();
     let file = path.resolve(root, "." + decodeURIComponent(url.pathname));
-    if (!file.startsWith(root + path.sep)) return route.abort();
+    if (file !== root && !file.startsWith(root + path.sep)) return route.abort();
     if (url.pathname.endsWith("/")) file = path.join(file, "index.html");
     if (!fs.existsSync(file))
       return route.fulfill({ status: 404, body: "Not found" });
