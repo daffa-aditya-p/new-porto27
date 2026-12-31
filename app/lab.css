@@ -1,0 +1,252 @@
+@font-face {
+  font-family: Board;
+  src: url(/fonts/board.ttf) format("truetype");
+  font-display: swap;
+}
+.lab {
+  padding: var(--space) var(--pad);
+  background: #0e0e0e;
+}
+.tabs {
+  display: flex;
+  gap: clamp(17px, 4vw, 88px);
+  border-bottom: var(--line);
+  margin-top: 4vw;
+}
+.tabs button {
+  font-size: clamp(1rem, 1.5vw, 2rem);
+  letter-spacing: -0.034em;
+  padding-block: 24px;
+  color: #aeada9;
+  border-bottom: 2px solid transparent;
+  scroll-margin-top: 130px;
+}
+.tabs button[aria-pressed="true"],
+.tabs button:hover {
+  border-color: var(--warm);
+  color: var(--warm);
+}
+.demo {
+  padding-top: 4vw;
+  min-height: 36vw;
+}
+.explorer,
+.game {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 6vw;
+  align-items: center;
+}
+.network {
+  background: radial-gradient(ellipse, #242424, transparent 67%);
+}
+.network svg {
+  width: 100%;
+  overflow: visible;
+  font: 18px var(--mono);
+}
+.network g {
+  cursor: pointer;
+}
+.network g:hover circle,
+.network g:focus circle {
+  stroke: white;
+  stroke-width: 3;
+}
+.controls h3,
+.terminal h3 {
+  font-size: clamp(1.8rem, 2.65vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.controls p {
+  margin: 20px 0;
+  color: #bdbdb8;
+  max-width: 37em;
+  font-size: clamp(1rem, 1.21vw, 1.6rem);
+}
+.controls label,
+.orbit {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2.8em 1fr 4em;
+  gap: 18px;
+  font: 1rem var(--mono);
+}
+.orbit {
+  max-width: 360px;
+  margin: 25px auto 0;
+  grid-template-columns: 4em 1fr 3em;
+}
+input[type="range"] {
+  display: block;
+  accent-color: #efeee9;
+  height: 44px;
+  margin: 0;
+  cursor: ew-resize;
+  width: 100%;
+  min-width: 0;
+}
+.readout,
+output {
+  display: block;
+  font: clamp(0.84rem, 1.06vw, 1.36rem)/1.65 var(--mono);
+  color: #c8c8c2;
+  margin-top: 17px;
+}
+.readout {
+  min-height: 5em;
+}
+.readout strong {
+  color: var(--warm);
+}
+.controls .pill {
+  margin-top: 15px;
+}
+.board {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  aspect-ratio: 1;
+  justify-self: center;
+  width: min(100%, 66svh, 700px);
+}
+.board button {
+  font:
+    10cqw/1 Board,
+    sans-serif;
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: #101010;
+}
+.board button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.board button:focus-visible {
+  outline: 3px solid #538abb;
+  outline-offset: -3px;
+}
+.board .white {
+  color: #fffdf6;
+  -webkit-text-stroke: 0.28cqw #151515;
+}
+.dark {
+  background: #777670;
+}
+.light {
+  background: #c8c6bf;
+}
+.board .chosen {
+  background: #d7bb7a;
+}
+.board .last {
+  background: #aaa58a;
+}
+.board .can:after {
+  content: "";
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: #1717178a;
+  box-shadow: 0 0 0 2px #fff8;
+}
+.board small {
+  position: absolute;
+  top: 3%;
+  left: 4%;
+  font: 2cqw var(--mono);
+  color: #141414;
+  -webkit-text-stroke: 0;
+}
+.board .file {
+  top: auto;
+  bottom: 1%;
+  left: auto;
+  right: 4%;
+}
+.game p[role] {
+  color: var(--warm);
+}
+.terminal {
+  max-width: 850px;
+  margin: auto;
+}
+.terminal > div,
+.terminal form {
+  font: 1rem/1.65 var(--mono);
+}
+.terminal > div:first-of-type {
+  overflow: auto;
+  height: 275px;
+  margin-block: 30px;
+}
+.terminal p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.terminal p span {
+  display: block;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.terminal form,
+.terminal label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.terminal label,
+.terminal input {
+  flex: 1;
+  min-width: 0;
+}
+.terminal input {
+  border: 0;
+  background: transparent;
+}
+.terminal form {
+  padding-block: 8px;
+  border-block: var(--line);
+  margin-bottom: 12px;
+}
+.terminal button {
+  min-height: 44px;
+  margin-right: 20px;
+}
+.terminal button:hover,
+.terminal a {
+  text-decoration: underline;
+}
+@media (max-width: 800px) {
+  .lab {
+    padding-block: 100px;
+  }
+  .tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .tabs button {
+    font-size: clamp(0.9rem, 4vw, 1.3rem);
+    padding-block: 18px;
+  }
+  .explorer,
+  .game {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .demo {
+    padding-top: 35px;
+  }
+  .network svg {
+    font-size: 20px;
+  }
+  .board {
+    width: min(100%, 460px);
+  }
+  .terminal > div,
+  .terminal form {
+    font-size: 0.9rem;
+  }
+}
