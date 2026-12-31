@@ -35,3 +35,7 @@ On a static host use `npm ci` and `npm run build`, publish only `out/` at the or
 - The authentic 460 × 460 photo is public/daffa.jpg. To replace it use a higher resolution original from the same shoot or retrace the normalized silhouette in components/Portrait.tsx for another composition.
 - Generate the procedural plates and print texture via `node scripts/plates.mjs` and `node scripts/texture.mjs`. Committed assets are ready to use.
 - Read [architecture](docs/architecture.md), [credits](docs/credits.md), [engine evidence](docs/engine-evidence.md), and [project evidence](docs/project-evidence.md) before extending the content.
+
+## Vercel
+
+Import the repository at its root and use Node.js 24.x. The checked-in vercel.json selects the Other preset for static hosting, installs the lockfile with npm ci, runs the existing Next.js build, and publishes out/. Keep the root directory at the repository root. No environment variables or custom rewrites are needed. Directory indexes serve both language versions. Keep trailing slashes enabled to match Next.js. Use the preview URL to check /id/work/dappsql/, /work/knight/ and /#chess before attaching a custom domain.

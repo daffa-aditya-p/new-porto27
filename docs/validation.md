@@ -23,3 +23,9 @@ The desktop score on the release run was below the 90 goal. Main-thread blocking
 ## Content and service checks
 
 The static verifier checked 432 internal references. Of 22 distinct external destinations checked by HTTP, 20 returned 200. The NoLa application returned a Vercel checkpoint (403) and LinkedIn returned 999. The NoLa case also links to source and contribution history. The supplied VERTEX model address required access, so the public GGUF release is linked. Rook-NNUE has no public implementation verified here. Knight is the playable engine. Browser capture uses software graphics. The WebGPU adapter request returned no adapter.
+
+## Final checks
+
+All 10 Playwright tests passed on the release export, including all six viewport sizes. All three Node tests passed. TypeScript, ESLint and the production build succeeded. A forced WebGL context loss restored the static artwork. A second Lighthouse pass on that same release returned 88 desktop and 72 mobile. LCP was 414 ms and 1,560 ms respectively, with CLS of zero. The performance thresholds were not consistently met. The test fixtures exercise local files, so validate public hosting independently.
+
+The checked-in vercel.json was parsed with @vercel/routing-utils. The slash redirects, WASM type and weight-file headers matched the intended paths. The generated HTML, 404 page and engine assets were present. No Vercel deployment was run.
